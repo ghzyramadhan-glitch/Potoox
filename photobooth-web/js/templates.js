@@ -1,0 +1,142 @@
+/**
+ * KONFIGURASI PEMILIK (OWNER CONFIG)
+ * Ubah nama studio/acara dan pengaturan template di bawah ini.
+ * Untuk mengganti desain template, cukup timpa file PNG di folder:
+ * assets/templates/template-1.png sampai template-8.png
+ */
+window.BOOTH_CONFIG = {
+  brandTitle: "POTOBOX STUDIO",
+  brandSubtitle: "Abadikan Momen Serumu",
+  defaultFooterText: "POTOBOX • 2026",
+  showDateInFooter: true,
+};
+
+window.PHOTO_TEMPLATES = [
+  {
+    id: "template-1",
+    name: "Classic White",
+    description: "4 Foto • Strip Vertikal",
+    frameSrc: "assets/templates/template-1.png",
+    width: 600,
+    height: 1800,
+    paperType: "strip",
+    footer: { text: "CLASSIC MEMORIES", color: "#334155", y: 1665, fontSize: 30 },
+    slots: [
+      { x: 50, y: 60, width: 500, height: 350 },
+      { x: 50, y: 440, width: 500, height: 350 },
+      { x: 50, y: 820, width: 500, height: 350 },
+      { x: 50, y: 1200, width: 500, height: 350 },
+    ],
+  },
+  {
+    id: "template-2",
+    name: "Pastel Pink",
+    description: "4 Foto • Strip Cute",
+    frameSrc: "assets/templates/template-2.png",
+    width: 600,
+    height: 1800,
+    paperType: "strip",
+    footer: { text: "SWEET MOMENTS ♥", color: "#be185d", y: 1665, fontSize: 30 },
+    slots: [
+      { x: 50, y: 60, width: 500, height: 350 },
+      { x: 50, y: 440, width: 500, height: 350 },
+      { x: 50, y: 820, width: 500, height: 350 },
+      { x: 50, y: 1200, width: 500, height: 350 },
+    ],
+  },
+  {
+    id: "template-3",
+    name: "Retro Film 35mm",
+    description: "4 Foto • Strip Vintage",
+    frameSrc: "assets/templates/template-3.png",
+    width: 600,
+    height: 1800,
+    paperType: "strip",
+    footer: { text: "KODAK 400 • FILM", color: "#e4e4e7", y: 1665, fontSize: 28 },
+    slots: [
+      { x: 56, y: 60, width: 488, height: 350 },
+      { x: 56, y: 440, width: 488, height: 350 },
+      { x: 56, y: 820, width: 488, height: 350 },
+      { x: 56, y: 1200, width: 488, height: 350 },
+    ],
+  },
+  {
+    id: "template-4",
+    name: "Neon Cyber Pop",
+    description: "4 Foto • Strip Neon",
+    frameSrc: "assets/templates/template-4.png",
+    width: 600,
+    height: 1800,
+    paperType: "strip",
+    footer: { text: "NEON VIBES ⚡", color: "#67e8f9", y: 1665, fontSize: 30 },
+    slots: [
+      { x: 50, y: 60, width: 500, height: 350 },
+      { x: 50, y: 440, width: 500, height: 350 },
+      { x: 50, y: 820, width: 500, height: 350 },
+      { x: 50, y: 1200, width: 500, height: 350 },
+    ],
+  },
+  {
+    id: "template-5",
+    name: "Elegant Gold",
+    description: "4 Foto • Grid 2×2 (4R)",
+    frameSrc: "assets/templates/template-5.png",
+    width: 1200,
+    height: 1800,
+    paperType: "4r",
+    footer: { text: "GOLDEN MEMORIES", color: "#92400e", y: 1650, fontSize: 44 },
+    slots: [
+      { x: 65, y: 80, width: 510, height: 680 },
+      { x: 625, y: 80, width: 510, height: 680 },
+      { x: 65, y: 810, width: 510, height: 680 },
+      { x: 625, y: 810, width: 510, height: 680 },
+    ],
+  },
+  {
+    id: "template-6",
+    name: "Party Confetti",
+    description: "6 Foto • Grid 2×3 (4R)",
+    frameSrc: "assets/templates/template-6.png",
+    width: 1200,
+    height: 1800,
+    paperType: "4r",
+    footer: { text: "PARTY TIME! 🎉", color: "#0e7490", y: 1660, fontSize: 44 },
+    slots: [
+      { x: 65, y: 70, width: 510, height: 460 },
+      { x: 625, y: 70, width: 510, height: 460 },
+      { x: 65, y: 570, width: 510, height: 460 },
+      { x: 625, y: 570, width: 510, height: 460 },
+      { x: 65, y: 1070, width: 510, height: 460 },
+      { x: 625, y: 1070, width: 510, height: 460 },
+    ],
+  },
+  {
+    id: "template-7",
+    name: "Duo Polaroid Kraft",
+    description: "2 Foto • Polaroid Besar",
+    frameSrc: "assets/templates/template-7.png",
+    width: 1200,
+    height: 1800,
+    paperType: "4r",
+    footer: { text: "JUST THE TWO OF US", color: "#57412c", y: 1665, fontSize: 42 },
+    slots: [
+      { x: 110, y: 90, width: 980, height: 660 },
+      { x: 110, y: 840, width: 980, height: 660 },
+    ],
+  },
+  {
+    id: "template-8",
+    name: "Trio Editorial",
+    description: "3 Foto • Majalah Modern",
+    frameSrc: "assets/templates/template-8.png",
+    width: 1200,
+    height: 1800,
+    paperType: "4r",
+    footer: { text: "THE EDITORIAL ISSUE", color: "#f8fafc", y: 1660, fontSize: 42 },
+    slots: [
+      { x: 70, y: 80, width: 1060, height: 720 },
+      { x: 70, y: 840, width: 510, height: 680 },
+      { x: 620, y: 840, width: 510, height: 680 },
+    ],
+  },
+];

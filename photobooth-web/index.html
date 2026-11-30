@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potobox — Photobooth Online</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header (disembunyikan saat print PDF) -->
+  <header class="app-header no-print">
+    <div class="brand">
+      <span class="brand-badge">📸</span>
+      <div>
+        <h1 id="brandTitle">POTOBOX STUDIO</h1>
+        <p id="brandSubtitle">Abadikan Momen Serumu</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="statusPill" class="status-pill">Siap digunakan</span>
+    </div>
+  </header>
+
+  <main class="app-layout no-print">
+    <!-- Panel Kiri: Pilih 8 Template -->
+    <section class="panel panel-templates" aria-label="Pilih Template">
+      <div class="panel-header">
+        <h2>1. Pilih Template</h2>
+        <span class="badge-count">8 Desain</span>
+      </div>
+      <div id="templateGrid" class="template-grid"></div>
+    </section>
+
+    <!-- Panel Tengah: Kamera & Kontrol -->
+    <section class="panel panel-camera" aria-label="Kamera Photobooth">
+      <div class="panel-header">
+        <h2>2. Ambil Foto</h2>
+        <span id="slotProgress" class="slot-progress">0 / 4 Foto</span>
+      </div>
+
+      <div class="camera-stage">
+        <video id="videoPreview" autoplay playsinline muted class="mirrored"></video>
+        <div id="countdownOverlay" class="countdown-overlay hidden">3</div>
+        <div id="flashOverlay" class="flash-overlay"></div>
+        <div id="cameraError" class="camera-error hidden">
+          <p id="cameraErrorText">Kamera tidak dapat diakses.</p>
+          <button id="retryCameraBtn" class="btn btn-secondary" type="button">Coba Lagi</button>
+        </div>
+      </div>
+
+      <!-- Pengaturan Kamera -->
+      <div class="camera-options">
+        <label class="option-item">
+          <span>Timer</span>
+          <select id="timerSelect">
+            <option value="3" selected>3 Detik</option>
+            <option value="5">5 Detik</option>
+            <option value="0">Langsung</option>
+          </select>
+        </label>
+
+        <label class="option-item">
+          <span>Filter</span>
+          <select id="filterSelect">
+            <option value="none" selected>Normal</option>
+            <option value="grayscale(100%) contrast(1.08)">Hitam Putih</option>
+            <option value="sepia(35%) saturate(1.2) contrast(1.05)">Vintage</option>
+            <option value="brightness(1.08) saturate(1.15)">Cerah</option>
+          </select>
+        </label>
+
+        <button id="mirrorBtn" class="btn btn-chip active" type="button" title="Mirror Kamera">
+          🪞 Mirror: ON
+        </button>
+
+        <button id="switchCamBtn" class="btn btn-chip" type="button" title="Ganti Kamera Depan/Belakang">
+          🔄 Ganti Kamera
+        </button>
+      </div>
+
+      <!-- Tombol Capture -->
+      <div class="capture-actions">
+        <button id="autoShootBtn" class="btn btn-primary btn-lg" type="button">
+          ▶ Mulai Foto Otomatis
+        </button>
+        <button id="singleShootBtn" class="btn btn-secondary" type="button">
+          📷 Ambil 1 Foto
+        </button>
+        <button id="resetShotsBtn" class="btn btn-ghost" type="button">
+          ↺ Ulangi
+        </button>
+      </div>
+
+      <!-- Slot Thumbnail Foto -->
+      <div class="slots-strip-wrap">
+        <p class="hint-text">Klik kotak foto di bawah jika ingin mengulang slot tertentu:</p>
+        <div id="capturedSlots" class="captured-slots"></div>
+      </div>
+    </section>
+
+    <!-- Panel Kanan: Hasil & Print PDF -->
+    <section class="panel panel-result" aria-label="Hasil Photobooth">
+      <div class="panel-header">
+        <h2>3. Hasil &amp; Print PDF</h2>
+        <span id="templateSizeLabel" class="size-label">Strip 2×6</span>
+      </div>
+
+      <div class="result-preview-wrap">
+        <canvas id="resultCanvas" class="result-canvas"></canvas>
+      </div>
+
+      <div class="caption-editor">
+        <label for="customFooterInput">Teks Bawah Frame (opsional):</label>
+        <input
+          id="customFooterInput"
+          type="text"
+          maxlength="40"
+          placeholder="Contoh: Wisuda Budi 2026"
+        />
+      </div>
+
+      <div class="export-actions">
+        <button id="printPdfBtn" class="btn btn-print btn-lg" type="button" disabled>
+          🖨️ Print ke PDF
+        </button>
+        <button id="downloadPngBtn" class="btn btn-secondary" type="button" disabled>
+          ⬇ Simpan PNG
+        </button>
+      </div>
+      <p class="print-hint">
+        Tips: Setelah klik <strong>Print ke PDF</strong>, pilih tujuan <strong>Save as PDF / Simpan sebagai PDF</strong> pada jendela print.
+      </p>
+    </section>
+  </main>
+
+  <!-- Area Khusus Cetak (hanya muncul saat Print / Export PDF) -->
+  <section id="printArea" class="print-only" aria-hidden="true">
+    <img id="printImage" alt="Hasil Photobooth" />
+  </section>
+
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
